@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import T from "@/components/T";
 import { me } from "@/config/site";
 
 export default function CopyEmail({ className = "" }: { className?: string }) {
@@ -16,7 +17,7 @@ export default function CopyEmail({ className = "" }: { className?: string }) {
   };
   return (
     <button type="button" onClick={copy} className={className}>
-      <span aria-live="polite">{state === "ok" ? "Email copied" : state === "fail" ? me.email : "Copy email"}</span>
+      <span aria-live="polite">{state === "ok" ? <T en="Email copied" pt="E-mail copiado" /> : state === "fail" ? me.email : <T en="Copy email" pt="Copiar e-mail" />}</span>
     </button>
   );
 }

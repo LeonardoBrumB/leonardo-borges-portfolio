@@ -83,3 +83,11 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .card:hover, .card:hover .info, .group:hover .shot { transform: none; }
   .shot, .btn, .card, .card .info { transition: none; }
 }
+
+html:not([data-lang="pt"]) .l-pt, html[data-lang="pt"] .l-en { display: none !important; }
+
+.hero-wipe { display: block; padding-bottom: .1em; animation: hero-wipe 1s cubic-bezier(.7,0,.2,1) both; }
+@keyframes hero-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { html:not([data-lang="pt"]) .l-pt, html[data-lang="pt"] .l-en { display: none !important; }
+
+.hero-wipe { animation: none; } }

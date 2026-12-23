@@ -19,6 +19,10 @@ export const whatsappUrl = `https://wa.me/${me.whatsappDigits}?text=${encodeURIC
 
 export const emailUrl = `mailto:${me.email}?subject=${encodeURIComponent("Website quote request")}&body=${encodeURIComponent("Hi Leonardo,\n\nI saw your portfolio and I am interested in a quote for a website.\n\nMy business: \nWhat I need (booking, online store, landing page...): \nMy deadline (if any): \n\nThanks!")}`;
 
+export const whatsappUrlPt = `https://wa.me/${me.whatsappDigits}?text=${encodeURIComponent("Oi Leonardo, vi o seu portfólio e gostaria de um orçamento para um site.")}`;
+
+export const emailUrlPt = `mailto:${me.email}?subject=${encodeURIComponent("Orçamento de site")}&body=${encodeURIComponent("Oi Leonardo,\n\nVi o seu portfólio e quero um orçamento para um site.\n\nMeu negócio: \nO que preciso (agendamento, loja virtual, landing page...): \nPrazo (se tiver): \n\nObrigado!")}`;
+
 export type Project = {
   id: string;
   name: string;

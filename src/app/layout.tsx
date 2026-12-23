@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import TextFx from "@/components/TextFx";
 import Header from "@/components/Header";
+import T from "@/components/T";
 import ContactDialog from "@/components/ContactDialog";
 import { me, siteUrl } from "@/config/site";
 
@@ -28,11 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <SmoothScroll />
-        <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to work</a>
+        <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"><T en="Skip to work" pt="Ir para os projetos" /></a>
         <Header />
         {children}
         <ContactDialog />
-        <TextFx variant="mask" />
+        <TextFx variant="blade" />
       </body>
     </html>
   );

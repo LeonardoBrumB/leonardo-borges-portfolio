@@ -1,6 +1,7 @@
-import { Fragment } from "react";
 import Image from "next/image";
 import { me } from "@/config/site";
+import T from "@/components/T";
+import { headlinePt } from "@/config/pt";
 import ContactButton from "@/components/ContactButton";
 
 const HEADLINE = "Websites built to turn visitors into customers.";
@@ -16,21 +17,17 @@ export default function Hero() {
         <div>
           <p className="inline-flex items-center gap-2.5 rounded-full border border-line px-4 py-2 text-sm font-medium text-soft">
             <span className="dot-live size-2 rounded-full bg-accent" />
-            Taking new projects
+            <T en="Taking new projects" pt="Aceitando novos projetos" />
           </p>
           <h1 data-no-fx className="font-display mt-6 text-balance text-[clamp(2.75rem,6vw,5.5rem)] font-semibold leading-[0.95]">
-            {HEADLINE.split(" ").map((w, i) => (
-              <Fragment key={i}>
-                <span className="hw"><span style={{ animationDelay: `${i * 45}ms` }}>{w}</span></span>{" "}
-              </Fragment>
-            ))}
+            <span className="hero-wipe"><T en={HEADLINE} pt={headlinePt} /></span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">
-            I’m {me.name}, a {me.role.toLowerCase()} in {me.location}. I build fast, good-looking sites and online booking for clinics, law firms, shops and small brands, for clients anywhere.
+            <T pt={`Sou ${me.name}, web designer e desenvolvedor em Esteio, no Brasil. Crio sites rápidos e bonitos, além de agendamento online, para clínicas, escritórios de advocacia, lojas e pequenas marcas, atendendo clientes de qualquer lugar.`} en={`I\u2019m ${me.name}, a ${me.role.toLowerCase()} in ${me.location}. I build fast, good-looking sites and online booking for clinics, law firms, shops and small brands, for clients anywhere.`} />
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ContactButton className="btn btn-accent">Get a quote {arrow}</ContactButton>
-            <a href="#work" className="btn btn-line">See my work</a>
+            <ContactButton className="btn btn-accent"><T en="Get a quote" pt="Pedir orçamento" /> {arrow}</ContactButton>
+            <a href="#work" className="btn btn-line"><T en="See my work" pt="Ver meus projetos" /></a>
           </div>
         </div>
 
