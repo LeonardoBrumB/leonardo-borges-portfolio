@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
-import { Contact, Process, Services } from "@/components/Sections";
-import { me } from "@/config/site";
+import { About, Contact, Faq, Footer, Process, Services } from "@/components/Sections";
+import { me, siteUrl } from "@/config/site";
 
 export default function Home() {
   const ld = {
@@ -9,17 +9,24 @@ export default function Home() {
     "@type": "Person",
     name: me.name,
     jobTitle: me.role,
+    url: siteUrl,
     email: me.email,
+    sameAs: ["https://github.com/LeonardoBrumB"],
     address: { "@type": "PostalAddress", addressLocality: "Esteio", addressCountry: "BR" },
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <Hero />
-      <Work />
-      <Services />
-      <Process />
-      <Contact />
+      <main>
+        <Hero />
+        <Work />
+        <Services />
+        <Process />
+        <About />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
 }

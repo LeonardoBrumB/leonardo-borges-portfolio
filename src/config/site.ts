@@ -1,7 +1,14 @@
+export const siteUrl = "https://leonardo-borges.vercel.app";
+
 export const me = {
   name: "Leonardo Borges",
   role: "Web designer and developer",
   location: "Esteio, Brazil",
+  photo: "/leonardo.jpg",
+  about: [
+    "I’m Leonardo, and I work from Esteio, in the south of Brazil. I handle every project myself, so you always talk to the person doing the work.",
+    "I love websites that look great the moment they open and are still simple to use. Before I design anything, I learn how your business works and what your customers look for first.",
+  ],
   email: "leonardobrumb@gmail.com",
   whatsappDigits: "5551991107963",
   whatsappLabel: "+55 51 99110-7963",
@@ -29,7 +36,7 @@ export const projects: Project[] = [
     name: "Alba Dental",
     kind: "Dental clinic with online booking",
     brief: "A calm, trustworthy clinic site with a four-step booking flow, an interactive tooth shade guide and everything new patients look for.",
-    tags: ["Booking flow", "Next.js", "Swappable theme"],
+    tags: ["Booking flow", "Next.js", "Shade guide"],
     live: "https://alba-dental-zeta.vercel.app",
     code: "https://github.com/LeonardoBrumB/alba-dental",
     img: "/work/alba.jpg",
@@ -38,7 +45,7 @@ export const projects: Project[] = [
     id: "lumora",
     name: "Lumora",
     kind: "Clothing store",
-    brief: "An editorial online store with a real product catalog, filters, cart and a light and dark theme.",
+    brief: "An editorial online store with a full product catalog, filters, cart and a light and dark theme.",
     tags: ["E-commerce", "Next.js", "Light and dark"],
     live: "https://lumora-wear.vercel.app",
     code: "https://github.com/LeonardoBrumB/lumora-wear",
@@ -74,9 +81,18 @@ export const projects: Project[] = [
 ];
 
 export const services = [
-  { title: "Websites for local businesses", text: "Clinics, law firms, studios and shops. Clear pages that explain what you do and make it easy to call, message or book." },
-  { title: "Online booking", text: "Appointment flows that fit your hours, your team and your services, so clients book without a phone call." },
-  { title: "Stores and landing pages", text: "Product pages, small stores and campaign pages built to load fast and turn visitors into customers." },
+  { img: "/work/nimbo.jpg", title: "Websites for local businesses", text: "Clinics, law firms, studios and shops. Clear pages that explain what you do and make it easy to call, message or book." },
+  { img: "/work/alba-book.jpg", title: "Online booking", text: "Appointment flows that fit your hours, your team and your services, so clients book without a phone call." },
+  { img: "/work/lumora.jpg", title: "Stores and landing pages", text: "Product pages, small stores and campaign pages built to load fast and turn visitors into customers." },
+];
+
+export const faqs = [
+  ["How long does it take?", "A landing page usually takes 4 to 7 days once I have your text and photos. Sites with booking or a store take longer. You get a delivery date together with the quote."],
+  ["What is included?", "Design, development, a layout that works on phones and computers, contact buttons, basic search engine setup and publishing."],
+  ["How does payment work?", "Half to start and half when the site is ready, before it goes live."],
+  ["Do I need a domain and hosting?", "Yes. They stay in your name and you pay the providers directly. I help you set them up."],
+  ["Can you make changes after launch?", "Yes. Small fixes are included for 30 days after launch. New sections or features are quoted separately."],
+  ["Where are you and how do we talk?", "I’m in Brazil, one to two hours ahead of US Eastern time. We work mostly by message, in English or Portuguese, and can set up a call if you need one."],
 ];
 
 export const steps = [

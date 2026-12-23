@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f2f0ea;
-  --paper2: #e8e5dc;
+  --paper: #eef0f2;
+  --paper2: #e1e5e9;
   --ink: #121212;
   --soft: #555049;
   --accent: #3b5bff;
+  --accent-deep: #2a47e6; /* accent for small text on paper: passes 4.5:1 */
   --line: rgba(18, 18, 18, 0.14);
 }
 
@@ -15,6 +16,7 @@
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
   --color-line: var(--line);
   --font-display: var(--font-bricolage);
   --font-sans: var(--font-instrument);
@@ -35,11 +37,11 @@ body {
   .btn {
     display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem;
     padding: 0 1.6rem; border-radius: 999px; font-weight: 600; border: 1px solid transparent;
-    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s, color 0.25s, border-color 0.25s;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s, color 0.25s, border-color 0.25s;
   }
-  .btn:active { transform: scale(0.96); }
+  .btn:active { scale: 0.96; }
   .btn-accent { background: var(--accent); color: #fff; }
-  .btn-accent:hover { background: #2a47e6; }
+  .btn-accent:hover { background: var(--accent-deep); }
   .btn-ink { background: var(--ink); color: var(--paper); }
   .btn-ink:hover { background: #2a2a2a; }
   .btn-line { border-color: var(--line); background: transparent; color: inherit; }
@@ -48,7 +50,17 @@ body {
   .on-dark .btn-line:hover { border-color: #fff; }
 }
 
-.rv { opacity: 0; transform: translateY(26px); transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* page stays still behind the open popup */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+/* hero headline: hidden from the first paint, so it never flashes */
+.hw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.hw > span { display: inline-block; animation: word-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes word-up { from { transform: translateY(112%); } }
+
+/* only hide content when JavaScript can reveal it */
+@media (scripting: enabled) { .rv { opacity: 0; transform: translateY(26px); } }
+.rv { transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .rv[data-in="1"] { opacity: 1; transform: none; }
 
 @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
@@ -60,13 +72,14 @@ body {
 
 .shot { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .group:hover .shot { transform: scale(1.025); }
-.card { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s; box-shadow: 0 -22px 44px -18px rgb(0 0 0 / 0.45), 0 30px 60px -30px rgb(0 0 0 / 0.35); }
+.card { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s; box-shadow: 0 -16px 32px -20px rgb(0 0 0 / 0.28); }
 .card .info { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .card:hover { transform: scale(1.012); }
 .card:hover .info { transform: scale(1.02); }
 
 @media (prefers-reduced-motion: reduce) {
   .rv { opacity: 1; transform: none; transition: none; }
-  .float, .dot-live { animation: none; }
+  .float, .dot-live, .hw > span { animation: none; }
+  .card:hover, .card:hover .info, .group:hover .shot { transform: none; }
   .shot, .btn, .card, .card .info { transition: none; }
 }
