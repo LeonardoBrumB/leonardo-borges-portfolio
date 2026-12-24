@@ -16,7 +16,7 @@ export default function Work() {
         <Reveal>
           <h2 className="font-display max-w-3xl text-balance text-5xl font-semibold leading-none md:text-7xl"><T en="Selected work." pt="Projetos selecionados." /></h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">
-            <T en="Five concept projects, all live. Open them on your phone, tap through the booking and the cart, and see how they feel." pt="Cinco projetos conceito, todos no ar. Abra no celular, teste o agendamento e o carrinho e sinta como funcionam." />
+            <T en="Eight concept projects, all live. Open them on your phone, tap through the booking and the cart, and see how they feel." pt="Oito projetos conceito, todos no ar. Abra no celular, teste o agendamento e o carrinho e sinta como funcionam." />
           </p>
         </Reveal>
 

@@ -19,9 +19,17 @@ export default function LangToggle() {
   }, []);
 
   const choose = (next: Lang) => {
+    if (next === lang) return;
     apply(next);
     setLang(next);
     try { localStorage.setItem("lang", next); } catch {}
+    // replay the title wipe in the new language
+    document.querySelectorAll<HTMLElement>(".hero-wipe").forEach((el) => {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+    window.dispatchEvent(new Event("langswitch"));
   };
 
   return (

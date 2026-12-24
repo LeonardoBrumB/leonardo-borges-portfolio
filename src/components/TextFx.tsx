@@ -14,7 +14,7 @@ const CSS = `
 .fx-bounce .fx-i{transform:translateY(70%) scale(.6) rotate(-8deg);opacity:0;transition-duration:.7s;transition-timing-function:cubic-bezier(.3,1.7,.5,1)}
 .fx-neon .fx-i{opacity:.12;transition-duration:.35s;text-shadow:0 0 .5em currentColor}
 .fx-blur .fx-i{opacity:0;filter:blur(10px);transform:translateY(8px);transition-duration:.55s;transition-timing-function:ease-out}
-.fx-blade{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.fx-blade{clip-path:inset(0 calc(100% - 1px) 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
 [data-fx-in="1"].fx-mask .fx-i,[data-fx-in="1"].fx-letters .fx-i{transform:none}
 [data-fx-in="1"].fx-bounce .fx-i{transform:none;opacity:1}
 [data-fx-in="1"].fx-neon .fx-i{opacity:1;text-shadow:0 0 0 transparent;transition-duration:.35s,.35s,.35s,1.2s}
@@ -91,7 +91,8 @@ export default function TextFx({ variant }: { variant: Variant }) {
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.35, rootMargin: "0px 0px -6% 0px" },
+      // blade titles start clipped to 1px, so any overlap has to count
+      { threshold: variant === "blade" ? 0 : 0.35, rootMargin: "0px 0px -6% 0px" },
     );
     const t = window.setTimeout(() => {
       document.querySelectorAll<HTMLElement>("main h1, main h2, h1, h2").forEach((el) => {
@@ -103,7 +104,19 @@ export default function TextFx({ variant }: { variant: Variant }) {
         }
       });
     }, 150);
+    // on language switch, hide the titles at once and let the observer reveal them again
+    const replay = () =>
+      document.querySelectorAll<HTMLElement>("[data-fx]").forEach((el) => {
+        el.style.transition = "none";
+        delete el.dataset.fxIn;
+        void el.offsetWidth;
+        el.style.transition = "";
+        io.unobserve(el);
+        io.observe(el);
+      });
+    window.addEventListener("langswitch", replay);
     return () => {
+      window.removeEventListener("langswitch", replay);
       window.clearTimeout(t);
       io.disconnect();
     };

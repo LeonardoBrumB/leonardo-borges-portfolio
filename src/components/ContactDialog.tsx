@@ -61,7 +61,7 @@ export default function ContactDialog() {
               <T en="Opening WhatsApp…" pt="Abrindo o WhatsApp…" />
             </span>
           </button>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             <a href={emailUrl} className="btn btn-line l-en">Email</a>
             <a href={emailUrlPt} className="btn btn-line l-pt">E-mail</a>
             <CopyEmail className="btn btn-line" />
